@@ -22,10 +22,12 @@ jobs:
           java-version: 25
       - uses: gradle/actions/setup-gradle@v4
         with:
-          gradle-version: current
-      - run: gradle build --stacktrace
+          gradle-version: 9.6.1
+      - run: gradle build
         working-directory: ${{ env.PROJECT_DIR }}
       - uses: softprops/action-gh-release@v2
         with:
-          tag_name: v1.1.${{ github.run_number }}
-          files: ${{ env.PROJECT_DIR }}/build/libs/daycounter-1.1.0.jar
+          tag_name: v1.0.${{ github.run_number }}
+          files: |
+            ${{ env.PROJECT_DIR }}/build/libs/day-counter-*.jar
+            !${{ env.PROJECT_DIR }}/build/libs/*-sources.jar
